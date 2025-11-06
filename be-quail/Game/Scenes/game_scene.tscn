@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dtqqtxeu42h38"]
+
+[node name="Game" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 5, 10)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 400.0
+offset_top = 50.0
+offset_right = 600.0
+offset_bottom = 100.0
+text = "Game Scene"
+horizontal_alignment = 1

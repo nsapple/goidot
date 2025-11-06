@@ -1,0 +1,198 @@
+[gd_scene load_steps=11 format=3 uid="uid://besjjkaynfuld"]
+
+[ext_resource type="PackedScene" uid="uid://xpn3ca8fw5rs" path="res://Main Menu/Assets/3d/carton'111.fbx" id="1_h0ntp"]
+[ext_resource type="Script" uid="uid://cdw5h1xwe8qia" path="res://Main Menu/Assets/Scripts/click_toggle_with_egg_hover.gd" id="2_qxao2"]
+[ext_resource type="Texture2D" uid="uid://c3gdgi0q7ifes" path="res://citrus_orchard_road_puresky_2k.exr" id="3_6die2"]
+[ext_resource type="PackedScene" uid="uid://r7vcqvadamwy" path="res://Main Menu/Assets/3d/EGG6.fbx" id="4_sg54l"]
+[ext_resource type="Script" uid="uid://d1clu67vfdg0o" path="res://whydoihave5frames.gd" id="5_bmgdq"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_m01ao"]
+panorama = ExtResource("3_6die2")
+energy_multiplier = 0.6
+
+[sub_resource type="Sky" id="Sky_pi5el"]
+sky_material = SubResource("PanoramaSkyMaterial_m01ao")
+
+[sub_resource type="Environment" id="Environment_54ljf"]
+background_mode = 2
+sky = SubResource("Sky_pi5el")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m01ao"]
+size = Vector3(0.09005737, 0.021699905, 0.05493164)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_m01ao"]
+margin = 0.0
+radius = 0.83230615
+
+[node name="carton\'111" instance=ExtResource("1_h0ntp")]
+transform = Transform3D(-1, -1.509958e-07, 0, 1.509958e-07, -1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("2_qxao2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0"]
+environment = SubResource("Environment_54ljf")
+
+[node name="Armature" parent="." index="1"]
+transform = Transform3D(100.000015, -2.1684043e-19, -9.094947e-13, 9.094947e-13, -1.1920929e-05, 100.00001, 0, -100.00001, -1.1920929e-05, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+bones/1/position = Vector3(5.6074867e-11, 0.02575932, -1.1088241e-09)
+bones/1/rotation = Quaternion(-0.06983498, 0.32124054, 0.8643866, 0.38047782)
+bones/1/scale = Vector3(1, 0.9999998, 0.9999999)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="1"]
+transform = Transform3D(0.6737342, 0.23674136, -0.7000256, 0.6642396, -0.6091363, 0.4332884, -0.3238339, -0.75690573, -0.5676488, 2.3283064e-10, 0.026636317, -0.002996135)
+bone_name = "lid"
+bone_idx = 1
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Armature/Skeleton3D/BoneAttachment3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 0.99999994, 0.0069132783, -0.025814053, -0.0020764011)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/BoneAttachment3D/StaticBody3D" index="0"]
+transform = Transform3D(0.661567, 0.34047955, 0.66813344, 0.23220232, 0.75418156, -0.6142455, -0.7130289, 0.5615098, 0.4198796, -0.023735931, 0.044936195, -0.0066237217)
+shape = SubResource("BoxShape3D_m01ao")
+
+[node name="Credits Egg" parent="." index="3" instance=ExtResource("4_sg54l")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -2.1084898, -0.25015777, 0.9466044)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Credits Egg" index="1"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Credits Egg/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.067890644, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Credits Egg/StaticBody3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35055518, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Credits Egg/StaticBody3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4650402, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Credits Egg/StaticBody3D" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.023273945, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="Settings Egg" parent="." index="4" instance=ExtResource("4_sg54l")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -2.1084898, -0.25015777, -0.95385325)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Settings Egg" index="1"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Settings Egg/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.067890644, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Settings Egg/StaticBody3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35055518, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Settings Egg/StaticBody3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4650402, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Settings Egg/StaticBody3D" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.023273945, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="Continue Game Egg" parent="." index="5" instance=ExtResource("4_sg54l")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.033133663, -0.2501576, 0.9466044)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Continue Game Egg" index="1"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Continue Game Egg/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.067890644, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Continue Game Egg/StaticBody3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35055518, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Continue Game Egg/StaticBody3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4650402, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Continue Game Egg/StaticBody3D" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.023273945, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="Achievements Egg" parent="." index="6" instance=ExtResource("4_sg54l")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.033133663, -0.2501576, -0.95385325)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Achievements Egg" index="1"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Achievements Egg/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.067890644, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Achievements Egg/StaticBody3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35055518, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Achievements Egg/StaticBody3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4650402, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Achievements Egg/StaticBody3D" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.023273945, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="New Game Egg" parent="." index="7" instance=ExtResource("4_sg54l")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 2.1522496, -0.25015742, 0.9466044)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="New Game Egg" index="1"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="New Game Egg/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.067890644, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="New Game Egg/StaticBody3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35055518, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="New Game Egg/StaticBody3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4650402, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="New Game Egg/StaticBody3D" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.023273945, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="Quit Egg" parent="." index="8" instance=ExtResource("4_sg54l")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 2.1522496, -0.25015742, -0.95385325)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Quit Egg" index="1"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Quit Egg/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.067890644, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Quit Egg/StaticBody3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35055518, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Quit Egg/StaticBody3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4650402, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Quit Egg/StaticBody3D" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.023273945, 0)
+shape = SubResource("SphereShape3D_m01ao")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." index="9"]
+script = ExtResource("5_bmgdq")
+
+[node name="Camera3D" type="Camera3D" parent="." index="10"]
+transform = Transform3D(-1, 1.7856883e-07, -9.8255875e-08, -1.1224918e-07, -0.88489825, -0.4657844, -1.7012104e-07, -0.4657844, 0.88489825, -7.1296313e-06, -5.41543, 6.9046555)
